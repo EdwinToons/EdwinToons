@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+        <base href="/brutus-eating/">
+        <meta name="theme-color" content="#FFA300">
+        <meta name="description" content="Help Brutus catch the pizzas falling from the sky without losing a single one">
+        <meta name="image" content="https://edwintoons.vercel.app/brutus-eating-2/thumbs/preview_image.png">
+        
+        <meta property="og:url" content="https://edwintoons.vercel.app/brutus-eating-2/">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Brutus Eating 2">
+        <meta property="og:description" content="Help Brutus catch the pizzas falling from the sky without losing a single one">
+        <meta property="og:image" content="https://edwintoons.vercel.app/brutus-eating-2/thumbs/preview_image.png">
+        
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:domain" content="edwintoons.vercel.app">
+        <meta name="twitter:url" content="https://edwintoons.vercel.app/brutus-eating-2/">
+        <meta name="twitter:title" content="Brutus Eating 2">
+        <meta name="twitter:description" content="Help Brutus catch the pizzas falling from the sky without losing a single one">
+        <meta name="twitter:image" content="https://edwintoons.vercel.app/brutus-eating-2/thumbs/preview_image.png">
+        
+        <title>Brutus Eating 2</title>
+        <link rel="manifest" href="manifest.json">
+        <link rel="icon" href="favicon.ico" type="image/x-icon">
+        <link rel="apple-touch-icon" href="icon-192.png">
+        <link rel="stylesheet" href="src/style.css">
+        <link id="dynamic-theme-link" rel="stylesheet" href="">
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "name": "Brutus Eating 2",
+                "url": "https://edwintoons.vercel.app/brutus-eating-2/"
+            }
+        </script>
+    </head>
+    <body class="loading" translate="no">
+        <div id="flash" aria-hidden="true"></div>
+        <div id="floating-fx" aria-hidden="true"></div>
+
+        <!-- Escenario del juego y jugador -->
+        <canvas id="game-canvas"></canvas>
+        <img id="player-img" src="" alt="Brutus">
+
+        <!-- HUD: Contador arriba centrado y vidas debajo en filas -->
+        <div id="counter-wrap">
+            <div id="counter">0</div>
+            <span id="streak-badge" class="streak-badge" style="display: none;">🔥 x3</span>
+            <div id="lives-display">❤️ ❤️ ❤️ ❤️ ❤️</div>
+        </div>
+        <button id="pause-trigger" class="button-circle btn-on-blur" onclick="togglePause()" aria-label="Pause">⏸</button>
+
+        <!-- Menú Principal -->
+        <main id="menu" class="overlay is-visible">
+            <div class="menu-topbar">
+                <p id="menu-record"></p>
+            </div>
+
+            <section class="menu-stage">
+                <div id="avatar-ring" class="avatar-wrap">
+                    <img id="brutus-interactive" width="180" height="180" src="src/assets/brutus.webp" alt="Brutus" onclick="handleGameClick()" oncontextmenu="return false;">
+                </div>
+                <h1 name-be2="Brutus Eating 2">Brutus Eating 2</h1>
+                <p class="description" data-i18n="menu_desc"></p>
+            </section>
+            
+            <nav class="menu-dock" aria-label="Main controls">
+                <button class="button-circle" onclick="Settings.open()" aria-label="Settings">⚙️</button>
+                <button class="button-play-hero" onclick="startGame()" aria-label="Play">▶️</button>
+                <button class="button-circle" onclick="window.location.assign('credits/index.html');" aria-label="Credits">©️</button>
+            </nav>
+        </main>
+        
+        <!-- Selector de Modo y Dificultad en Overlay -->
+        <section id="mode-overlay" class="overlay" style="display: none;">
+            <div class="glass-card">
+                <h1 data-i18n="game-mode-title"></h1>
+                <p class="description" data-i18n="game-mode-desc"></p>
+        
+                <div class="settings-list">
+                    <div class="mode-buttons">
+                        <button id="btn-mode-classic" class="card selected" type="button" data-i18n="classic-mode"></button>
+                        <button id="btn-mode-survival" class="card" type="button" data-i18n="survival-mode"></button>
+                    </div>
+        
+                    <div id="difficulty-selector" class="difficulty-buttons" style="display: none; margin-top: 6px;">
+                        <button class="card diff-btn selected" data-diff="easy" type="button" data-i18n="difficult-easy"></button>
+                        <button class="card diff-btn" data-diff="hard" type="button" data-i18n="difficult-hard"></button>
+                    </div>
+        
+                    <p id="survival-best-preview" class="subtitle" style="display: none;"></p>
+                </div>
+        
+                <div class="card-actions">
+                    <button id="btn-mode-cancel" class="button-circle" type="button" aria-label="Back">❎</button>
+                    <button id="btn-mode-confirm" class="button-play-hero" type="button" aria-label="Start">▶️</button>
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- Ajustes -->
+        <section id="settings-overlay" class="overlay" style="display: none;">
+            <div class="glass-card">
+                <h1 data-i18n="settings_title"></h1>
+                <div class="settings-list">
+                    
+                    <hr class="settings-divider" aria-hidden="true">
+                    <button id="btn-setting-music" class="button-large" onclick="Settings.toggleMusic()" data-i18n="settings_music"></button>
+                    <button id="btn-setting-haptics" class="button-large" onclick="Settings.toggleHaptics()" data-i18n="settings_haptics"></button>
+                    
+                    <hr class="settings-divider" aria-hidden="true">
+                    <button class="button-large" onclick="Settings.toggleFullScreen()" data-i18n="full_screen"></button>
+                    
+                    <hr class="settings-divider" aria-hidden="true">
+                    <div class="custom-select-container settings-lang-container">
+                        <button id="lang-current" class="button-large lang-settings-btn" type="button" aria-label="Language">
+                            <span id="lang-current-icon">🌐</span>
+                            <span id="lang-current-label" data-i18n="language-label"></span>
+                        </button>
+                        <div id="lang-options" class="lang-dropdown lang-dropdown-settings">
+                            <div class="lang-option" data-value="ca">Català</div>
+                            <div class="lang-option" data-value="en">English</div>
+                            <div class="lang-option" data-value="es">Español</div>
+                            <div class="lang-option" data-value="fr">Français</div>
+                            <div class="lang-option" data-value="it">Italiano</div>
+                            <div class="lang-option" data-value="pt">Português</div>
+                            <div class="lang-option" data-value="ru">Русский</div>
+                        </div>
+                    </div>
+                    
+                    <hr class="settings-divider" aria-hidden="true">
+                    <p class="subtitle" data-i18n="settings_theme_title"></p>
+                    <div id="theme-slider" class="horizontal-slider"></div>
+                    <button id="apply-theme-btn" class="apply-btn" style="display:none;" onclick="ThemeEngine.applyChanges()" data-i18n="settings_apply"></button>
+                </div>
+                <div class="card-actions">
+                    <button class="button-circle btn-confirm" onclick="Settings.close()" aria-label="Confirm">✅</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pausa con sprite central -->
+        <section id="pause-overlay" class="overlay" style="display: none;">
+            <div class="glass-card">
+                <img id="pause-sprite" class="state-sprite sprite-pause" width="150" height="150" src="src/assets/brutus_frozen.gif" alt="Brutus paused" oncontextmenu="return false;">
+                <h1 data-i18n="pause_title"></h1>
+                <div class="card-actions">
+                    <button class="button-circle" onclick="location.reload()" aria-label="Quit">❎</button>
+                    <button class="button-play-hero" onclick="togglePause()" aria-label="Resume">▶️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Over con sprite central -->
+        <section id="game-over" class="overlay" style="display: none;">
+            <div class="glass-card card-danger">
+                <span id="new-record-pill" class="record-pill" style="display: none;" data-i18n="new_record"></span>
+                <img id="gameover-sprite" class="state-sprite sprite-gameover" width="150" height="150" src="src/assets/brutus_eat_sick.webp" alt="Brutus sick" oncontextmenu="return false;">
+                <h1 class="text-danger" data-i18n="game_over"></h1>
+                <p id="final-score" class="overlay-text"></p>
+                <div class="card-actions">
+                    <button class="button-play-hero" onclick="location.reload()" aria-label="Retry">🔂</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Victoria con sprite central -->
+        <section id="victory-screen" class="overlay" style="display: none;">
+            <div class="glass-card card-success">
+                <img id="victory-sprite" class="state-sprite sprite-victory" width="150" height="150" src="src/assets/brutus_eat.webp" alt="Brutus celebrating" oncontextmenu="return false;">
+                <h1 class="text-success" data-i18n="victory_title"></h1>
+                <p id="victory-msg" data-i18n="victory_desc"></p>
+                <div class="card-actions">
+                    <button class="button-play-hero" onclick="location.reload()" aria-label="Play Again">🔂</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carga -->
+        <div id="loader" class="overlay is-visible">
+            <img class="state-sprite sprite-loader" width="180" height="180" src="src/assets/brutus_eat.webp" alt="Loading" oncontextmenu="return false;">
+            <h1 class="text-accent" data-i18n="loading"></h1>
+        </div>
+
+        <!-- Crash -->
+        <section id="crash" class="overlay" style="display: none;">
+            <div class="glass-card card-danger">
+                <img class="state-sprite sprite-gameover" width="140" height="140" src="src/assets/brutus_eat_sick.webp" alt="Crash" oncontextmenu="return false;">
+                <h1 class="text-danger">Game crashed!</h1>
+                <p id="error-message" class="description"></p>
+                <p id="error-stack" class="description"></p>
+                <div class="card-actions">
+                    <button class="button-play-hero" onclick="location.reload()" aria-label="Reload">🔂</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="bg" class="background" aria-hidden="true"></div>
+
+        <script src="src/main.js"></script>
+    </body>
+</html>

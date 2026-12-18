@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+        <base href="/brutus-eating/credits/">
+        <meta name="theme-color" content="#FFA300">
+        <title data-i18n="credits_page_title"></title>
+        <link rel="icon" href="../favicon.ico" type="image/x-icon">
+        <link rel="apple-touch-icon" href="../icon-192.png">
+        <link rel="stylesheet" href="../src/style.css">
+        <link id="dynamic-theme-link" rel="stylesheet" href="">
+    </head>
+    <body class="loading credits-page">
+        <div id="container" class="credits-container">
+            <h1 data-i18n="credits_title"></h1>
+            
+            <hr class="settings-divider" aria-hidden="true">
+
+            <div class="credit-card">
+                <h3 data-i18n="main_music" style="margin-top: 0; margin-bottom: 10px; color: var(--accent);"></h3>
+                <p><span data-i18n="song_label"></span>: <b>Cat Jingle</b></p>
+                <p><span data-i18n="artist_label"></span>: <b>Raku (Dreamsbell)</b></p>
+                <a href="https://neutronized.bandcamp.com/track/cat-jingle" target="_blank" rel="noopener noreferrer" class="bandcamp-btn">Bandcamp</a>
+            </div>
+            
+            <div class="credit-card">
+                <p><span data-i18n="song_label"></span>: <b>Water Temple</b></p>
+                <p><span data-i18n="artist_label"></span>: <b>Raku (Dreamsbell)</b></p>
+                <a href="https://neutronized.bandcamp.com/track/water-temple" target="_blank" rel="noopener noreferrer" class="bandcamp-btn">Bandcamp</a>
+            </div>
+            
+            <hr class="settings-divider" aria-hidden="true">
+
+            <details class="credit-card">
+                <summary>
+                    <div class="header-flex">
+                        <div class="info-header">
+                            <img src="../src/assets/credits/neutronized.webp" class="profile-pic" alt="Neutronized">
+                            <div>
+                                <p class="role" data-i18n="role_original_creator"></p>
+                                <p class="name"><b>Neutronized</b></p>
+                            </div>
+                        </div>
+                        <span>▼</span>
+                    </div>
+                </summary>
+                <div class="content">
+                    <hr>
+                    <p class="description" data-i18n="description_neutronized"></p>
+                    <a href="https://www.youtube.com/@Neutronized" target="_blank" rel="noopener noreferrer" class="bandcamp-btn" data-i18n="view_profile"></a>
+                </div>
+            </details>
+
+            <details class="credit-card">
+                <summary>
+                    <div class="header-flex">
+                        <div class="info-header">
+                            <img src="../src/assets/credits/edwintoons.webp" class="profile-pic" alt="EdwinToons">
+                            <div>
+                                <p class="role" data-i18n="role_game_creator"></p>
+                                <p class="name"><b>EdwinToons</b></p>
+                            </div>
+                        </div>
+                        <span>▼</span>
+                    </div>
+                </summary>
+                <div class="content">
+                    <hr>
+                    <p class="description" data-i18n="description_edwintoons"></p>
+                    <a href="https://www.youtube.com/@EdwinToons" target="_blank" rel="noopener noreferrer" class="bandcamp-btn" data-i18n="view_profile"></a>
+                </div>
+            </details>
+
+            <details class="credit-card">
+                <summary>
+                    <div class="header-flex">
+                        <div class="info-header">
+                            <img src="../src/assets/credits/elo_star.webp" class="profile-pic" alt="Élo Star">
+                            <div>
+                                <p class="role" data-i18n="role_translator"></p>
+                                <p class="name"><b>Élo Star</b></p>
+                            </div>
+                        </div>
+                        <span>▼</span>
+                    </div>
+                </summary>
+                <div class="content">
+                    <hr>
+                    <p class="description" data-i18n="description_elo_star"></p>
+                    <a href="https://www.youtube.com/@elo_star7" target="_blank" rel="noopener noreferrer" class="bandcamp-btn" data-i18n="view_profile"></a>
+                </div>
+            </details>
+
+            <details class="credit-card">
+                <summary>
+                    <div class="header-flex">
+                        <div class="info-header">
+                            <img src="../src/assets/credits/NILO_CAT.webp" class="profile-pic" alt="NILO CAT">
+                            <div>
+                                <p class="role" data-i18n="role_translator"></p>
+                                <p class="name"><b>NILO CAT</b></p>
+                            </div>
+                        </div>
+                        <span>▼</span>
+                    </div>
+                </summary>
+                <div class="content">
+                    <hr>
+                    <p class="description" data-i18n="description_nilo_cat"></p>
+                    <a href="https://youtube.com/@nilocat100" target="_blank" rel="noopener noreferrer" class="bandcamp-btn" data-i18n="view_profile"></a>
+                </div>
+            </details>
+
+            <div class="disclaimer">
+                <p><b>Super Cat Tales</b> <span data-i18n="property_of"></span> <b>Neutronized</b>.</p>
+                <p data-i18n="fan_project"></p>
+            </div>
+
+            <div id="loader" class="overlay">
+                <img width="180" height="180" src="../src/assets/brutus_eat.gif" alt="Cargando" oncontextmenu="return false;">
+                <h1 style="color: var(--accent);" data-i18n="loading"></h1>
+            </div>
+
+            <button class="button-circle left-down btn-on-blur" onclick="window.history.back();" aria-label="Volver">⏪</button>
+        </div>
+
+        <script>
+            const ThemeEngine = {
+                allThemes: [],
+                selectedThemeFile: localStorage.getItem('selected_theme_file') || 'theme-classic.css',
+
+                async init() {
+                    try {
+                        const response = await fetch('../src/themes/themes.json');
+                        const data = await response.json();
+                        this.allThemes = data.themes;
+                        this.renderThemeList();
+                        this.applySavedTheme();
+                    } catch (e) {
+                        console.error("Error cargando temas:", e);
+                    }
+                },
+
+                renderThemeList() {
+                    const container = document.getElementById('theme-slider');
+                    if (!container) return;
+
+                    this.allThemes.forEach(theme => {
+                        const card = document.createElement('div');
+                        card.className = 'theme-card';
+                        card.innerHTML = `<span>${theme.name}</span>`;
+                        card.onclick = () => this.selectTheme(theme.file, card);
+                        if (theme.file === this.selectedThemeFile) card.classList.add('selected');
+                        container.appendChild(card);
+                    });
+                },
+
+                selectTheme(file, element) {
+                    this.selectedThemeFile = file;
+                    document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('selected'));
+                    element.classList.add('selected');
+                    document.getElementById('apply-theme-btn').style.display = 'block';
+                },
+
+                applyChanges() {
+                    localStorage.setItem('selected_theme_file', this.selectedThemeFile);
+                    this.applySavedTheme();
+                    document.getElementById('apply-theme-btn').style.display = 'none';
+                },
+
+                applySavedTheme() {
+                    let themeLink = document.getElementById('dynamic-theme-link');
+                    if (!themeLink) {
+                        themeLink = document.createElement('link');
+                        themeLink.id = 'dynamic-theme-link';
+                        themeLink.rel = 'stylesheet';
+                        document.head.appendChild(themeLink);
+                    }
+                    themeLink.href = `../src/themes/${this.selectedThemeFile}`;
+                }
+            };
+
+            window.addEventListener('DOMContentLoaded', () => ThemeEngine.init());
+
+            const langBtn = document.getElementById('lang-current');
+            const langOptions = document.getElementById('lang-options');
+            const flags = {
+                ca: "🇦🇩",
+                en: "🇺🇸",
+                es: "🇪🇸",
+                fr: "🇫🇷",
+                it: "🇮🇹",
+                pt: "🇧🇷",
+                ru: "🇷🇺"
+            };
+
+            async function setLanguage(lang) {
+                try {
+                    const response = await fetch(`../src/i18n/${lang}_Localizable.json`);
+                    if (!response.ok) throw new Error("Archivo JSON no encontrado");
+                    const texts = await response.json();
+
+                    localStorage.setItem('brutus-lang', lang);
+                    document.documentElement.lang = lang;
+
+                    if (langBtn) langBtn.textContent = flags[lang] || "🌐";
+
+                    document.querySelectorAll('[data-i18n]').forEach(el => {
+                        const key = el.getAttribute('data-i18n');
+                        if (texts[key]) el.textContent = texts[key];
+                    });
+
+                    langOptions?.classList.remove('show');
+                } catch (error) {
+                    console.error("Error cargando el idioma:", error);
+                    if (lang !== 'es') setLanguage('es');
+                }
+            }
+
+            langBtn?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                langOptions?.classList.toggle('show');
+            });
+
+            document.querySelectorAll('.lang-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    const selectedLang = option.getAttribute('data-value');
+                    setLanguage(selectedLang);
+                });
+            });
+
+            window.addEventListener('click', () => {
+                langOptions?.classList.remove('show');
+            });
+
+            const initLanguages = () => {
+                const savedLang = localStorage.getItem('brutus-lang');
+                const browserLang = navigator.language.split('-')[0];
+                const supported = ['ca', 'en', 'es', 'fr', 'it', 'pt', 'ru'];
+                const defaultLang = savedLang || (supported.includes(browserLang) ? browserLang : 'es');
+                setLanguage(defaultLang);
+            };
+
+            document.addEventListener('DOMContentLoaded', initLanguages);
+
+            window.addEventListener('load', () => {
+                const loader = document.getElementById('loader');
+                if (loader) {
+                    loader.style.display = 'none';
+                }
+                document.body.classList.remove('loading');
+            });
+        </script>
+    </body>
+</html>

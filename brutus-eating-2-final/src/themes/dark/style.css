@@ -1,0 +1,183 @@
+:root {
+    --bg: #0b0d12;
+    --bg-overlay: rgba(11, 13, 18, 0.86);
+    --accent: #eab308;
+    --danger: #ff4444;
+    --success: #4ade80;
+    --btn: rgba(234, 179, 8, 0.16);
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(234, 179, 8, 0.24);
+    --font-main: 'Comic Neue', sans-serif;
+}
+
+body {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.12), transparent 55%),
+        var(--bg);
+    color: #f8fafc;
+    font-family: var(--font-main);
+}
+
+.streak-badge {
+    background: rgba(234, 179, 8, 0.16);
+    border: 1px solid rgba(234, 179, 8, 0.42);
+    color: #fef08a;
+}
+
+#lives-display {
+    background: rgba(14, 17, 24, 0.82);
+    border: 1px solid rgba(234, 179, 8, 0.28);
+}
+
+#menu-record {
+    background: rgba(234, 179, 8, 0.14);
+    border: 1px solid rgba(234, 179, 8, 0.4);
+    color: #facc15;
+}
+
+.avatar-wrap {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(234, 179, 8, 0.22);
+}
+
+.menu-dock {
+    background: rgba(14, 17, 24, 0.84);
+    border: 1px solid rgba(234, 179, 8, 0.26);
+}
+
+.button-circle {
+    background: rgba(18, 22, 31, 0.85);
+    border: 1px solid rgba(234, 179, 8, 0.34);
+    color: #f8fafc;
+}
+
+.button-circle:hover {
+    background: rgba(234, 179, 8, 0.2);
+    border-color: var(--accent);
+    box-shadow: 0 0 16px rgba(234, 179, 8, 0.25);
+}
+
+.button-play-hero {
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.28), rgba(250, 204, 21, 0.14));
+    border: 1px solid rgba(250, 204, 21, 0.65);
+    color: #fef9c3;
+    box-shadow: 0 8px 24px rgba(234, 179, 8, 0.16);
+}
+
+.btn-confirm {
+    background: rgba(74, 222, 128, 0.18);
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    color: #fff;
+}
+
+.button-large {
+    background: rgba(18, 22, 31, 0.85);
+    border: 1px solid rgba(234, 179, 8, 0.3);
+    color: #f8fafc;
+}
+
+.button-large:hover {
+    background: rgba(234, 179, 8, 0.18);
+    border-color: var(--accent);
+}
+
+.lang-dropdown {
+    background: rgba(12, 15, 22, 0.96);
+    border: 1px solid rgba(234, 179, 8, 0.32);
+    color: #f8fafc;
+}
+
+.lang-option {
+    color: #f8fafc;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+    background: rgba(14, 17, 24, 0.85);
+    border: 1px solid rgba(234, 179, 8, 0.26);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.card-danger {
+    border-color: rgba(255, 68, 68, 0.45);
+}
+
+.card-success {
+    border-color: rgba(74, 222, 128, 0.45);
+}
+
+.record-pill {
+    background: rgba(234, 179, 8, 0.18);
+    border: 1px solid rgba(234, 179, 8, 0.45);
+    color: #fef08a;
+}
+
+.description {
+    color: #94a3b8;
+}
+
+.subtitle {
+    color: #cbd5e1;
+}
+
+#flash {
+    background: #fff;
+}
+
+body.credits-page {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.16), transparent 55%),
+        var(--bg);
+}
+
+.credit-card {
+    background: rgba(14, 17, 24, 0.84);
+    border: 1px solid rgba(234, 179, 8, 0.22);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.credit-card:hover {
+    border-color: rgba(234, 179, 8, 0.55);
+    background: rgba(20, 24, 34, 0.92);
+}
+
+.credits-page details.credit-card[open] {
+    border-color: rgba(250, 204, 21, 0.65);
+}
+
+.profile-pic {
+    background: rgba(234, 179, 8, 0.08);
+    border: 1px solid rgba(234, 179, 8, 0.24);
+}
+
+.bandcamp-btn:hover {
+    box-shadow: 0 6px 18px rgba(234, 179, 8, 0.28);
+}
+
+.name {
+    color: #f8fafc;
+}
+
+.credits-page .description {
+    color: #cbd5e1;
+}
+
+.disclaimer {
+    color: #94a3b8;
+}
+
+.left-down {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+#menu.overlay {
+    background: rgba(11, 13, 18, 0.78);
+}
+
+#lives-display.hud-hit {
+    border-color: rgba(255, 68, 68, 0.6);
+}
+
+#lives-display.hud-heal {
+    border-color: rgba(74, 222, 128, 0.6);
+}
